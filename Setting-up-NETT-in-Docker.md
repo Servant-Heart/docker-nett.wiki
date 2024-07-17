@@ -86,7 +86,7 @@ wsl --shutdown
 
     You will be greeted with a new command line as user `root`. If you `ls`, you'll see the familiar sight of the Moodle code we copied over in step 2. This is where we just put `database.sql` in step 4. So, we should be able to run the following command to load the database into the `mariadb` container. 
     ```bash
-    mariadb -h mariadb -u root -proot_password < database.sql
+    mariadb -h mariadb -u root -proot_password moodle < database.sql
     ```
 
     While we're here, we can remove the database backup, since its a fairly hefty file.  
