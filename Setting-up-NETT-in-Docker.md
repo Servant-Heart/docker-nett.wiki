@@ -40,6 +40,11 @@ wsl --shutdown
     ```bash
     unzip code.zip  
     ```
+    Afterwards, we should remove the leftover zip file to save space. 
+
+    ```bash
+    rm code.zip
+    ```
 
     The configuration file for the Docker container must be somewhat different from the development site. We've included this file for convenience in the `moodle` directory, so now we should navigate to the parent of `.../docker-nett/moodle/code` and copy the `config.php` in there into the `code` directory.  
     ```bash
@@ -53,10 +58,11 @@ wsl --shutdown
     cd data # into docker-nett/moodle/data 
     ``` 
 
-    Similarly to the last step, we need to copy the files from the development instance (at `/var/www/html/moodledata`) using a command, then unzip the compressed directory. Once again, we'll return to the parent directory.
+    Similarly to the last step, we need to copy the files from the development instance (at `/var/www/html/moodledata`) using a command, then unzip the compressed directory. Once again, we'll remove the used zip file and return to the parent directory.
     ```bash
     ssh nett-dev 'cd /var/www/html/moodledata && sudo zip -r - ./' > data.zip  
     unzip data.zip  
+    rm data.zip
     cd .. # back to docker-nett/moodle
     ```
 
@@ -81,6 +87,11 @@ wsl --shutdown
     You will be greeted with a new command line as user `root`. If you `ls`, you'll see the familiar sight of the Moodle code we copied over in step 2. This is where we just put `database.sql` in step 4. So, we should be able to run the following command to load the database into the `mariadb` container. 
     ```bash
     mariadb -h mariadb -u root -proot_password < database.sql
+    ```
+
+    While we're here, we can remove the database backup, since its a fairly hefty file.  
+    ```bash
+    rm database.sql
     ```
 
     Note that these passwords are not secure and not reflective of what is actually used on our production and development instances. They only exist on your local version of the site. Also note that this operation is only possible due to the existence of an automagically created Docker virtual network between the container for NETT (called nett) and the container for the database (nett_db). You can exit this shell and return to your normal command line just by entering the command `exit`. 
