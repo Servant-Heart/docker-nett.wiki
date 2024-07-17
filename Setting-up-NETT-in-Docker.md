@@ -78,7 +78,7 @@ wsl --shutdown
     docker exec -it nett bash
     ```
 
-    You should be greeted with a new command line as user `root`. If you `ls`, you should see the familiar sight of the Moodle code we copied over in step 2. This is where `database.sql` should be. So, we should be able to run the following command to load the database into the `mariadb` container. 
+    You will be greeted with a new command line as user `root`. If you `ls`, you'll see the familiar sight of the Moodle code we copied over in step 2. This is where we just put `database.sql` in step 4. So, we should be able to run the following command to load the database into the `mariadb` container. 
     ```bash
     mariadb -h mariadb -u root -proot_password < database.sql
     ```
