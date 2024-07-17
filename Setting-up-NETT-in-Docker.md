@@ -38,7 +38,7 @@ wsl --shutdown
     If you do not have permission to create `code.zip`, make yourself the owner of the appropriate directories with `chown`.  
     This transfer may take a minute or two. Once it finishes, we have to unzip it, which is pretty simple:  
     ```bash
-    > unzip code.zip  
+    unzip code.zip  
     ```
 
     The configuration file for the Docker container must be somewhat different from the development site. We've included this file for convenience in the `moodle` directory, so now we should navigate to the parent of `.../docker-nett/moodle/code` and copy the `config.php` in there into the `code` directory.  
