@@ -94,6 +94,9 @@ wsl --shutdown
     rm database.sql
     ```
 
-    Note that these passwords are not secure and not reflective of what is actually used on our production and development instances. They only exist on your local version of the site. Also note that this operation is only possible due to the existence of an automagically created Docker virtual network between the container for NETT (called nett) and the container for the database (nett_db). You can exit this shell and return to your normal command line just by entering the command `exit`. 
+    Note that these passwords are not secure and not reflective of what is actually used on our production and development instances. They only exist on your local version of the site. Also note that this operation is only possible due to the existence of an automagically created Docker virtual network between the container for NETT (called nett) and the container for the database (nett_db). You can exit this shell and return to your normal command line just by entering the command:
+    ```bash
+    exit
+    ```
 
 7. With that handled, we are done. Quickly confirm that the containers are indeed running with `docker ps`, then open your favorite web browser and navigate to `localhost:8080`. With any luck, you should see the NETT landing page. 
