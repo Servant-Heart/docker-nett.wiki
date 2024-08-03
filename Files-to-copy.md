@@ -61,6 +61,6 @@ Only in /home/zscot/docker-nett/moodle/code/pix: ours
 Only in /home/zscot/docker-nett/moodle/code/theme: nett
 ```  
   
-This is the list of files that constitute NETT plugins (`nettnav`, `postsubnav`, `nettemail`) and assets (`pix, `About_KCEs.pdf`). From here, it is as simple as copying these over to our Moodle 4.3.2 installation. We will likely have to debug some of these files for permissions and updates to naming, but that is where we will stop for now. Next up is to update the Moodle core files that we have modified for NETT. 
+This is the list of files that constitute NETT plugins (`nettnav`, `postsubnav`, `nettemail`) and assets (`pix`, `About_KCEs.pdf`). From here, it is as simple as copying these over to our Moodle 4.3.2 installation. We will likely have to debug some of these files for permissions and updates to naming, but that is where we will stop for now. Next up is to update the Moodle core files that we have modified for NETT. 
 
 [NEXT PAGE: Files to update](https://github.com/Servant-Heart/docker-nett/wiki/Files-to-update)
