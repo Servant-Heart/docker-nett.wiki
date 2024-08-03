@@ -82,7 +82,7 @@ diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Files " > edited_fil
   
 Here the results I got from my investigation.
 
-```bash
+```
 # exclusive_files.txt
 Only in /home/zscot/moodle4_0dev/: .eslintignore
 Only in /home/zscot/moodle4_0dev/: .eslintrc
