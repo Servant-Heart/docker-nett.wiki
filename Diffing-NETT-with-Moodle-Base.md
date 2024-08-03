@@ -164,5 +164,5 @@ Files /home/zscot/moodle4_0dev/user/lib.php and /home/zscot/docker-nett/moodle/c
   
 In the next section, we'll talk about what to do with these results.
 
-[NEXT PAGE: Which files to copy](https://github.com/Servant-Heart/docker-nett/wiki/Which-files-to-copy)
+[NEXT PAGE: Files to copy](https://github.com/Servant-Heart/docker-nett/wiki/Files-to-copy)
 
