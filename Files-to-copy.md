@@ -37,7 +37,7 @@ Only in /home/zscot/docker-nett/moodle/code/pix: ours
 Only in /home/zscot/docker-nett/moodle/code/theme: nett
 ```  
   
-We can cut some of these file out. All the files that are only in `moodle4_0dev` can be neglected. Many of these are config files for tools we don't regularly use anyway. We can also ignore the `MathJax` directory within the NETT code (`/home/zscot/docker-nett/moodle/code/lib: MathJax`), since this is a hefty directory that we don't currently use. We can always reinstall it. I also excluded `.git` to keep branches clean, for now. This leaves us with the following files:  
+We can cut some of these file out. All the files that are only in `moodle4_0dev` can be neglected. Many of these are config files for tools we don't regularly use anyway. We can also ignore the `MathJax` directory within the NETT code (`/home/zscot/docker-nett/moodle/code/lib: MathJax`), since this is a hefty directory that we don't currently use. We can always reinstall it. I also excluded `.git` to keep branches clean, for now. Finally, I removed the one swapfile. This leaves us with the following files:  
   
 ```
 # exclusive_files.txt
@@ -55,10 +55,12 @@ Only in /home/zscot/docker-nett/moodle/code/local: nett404error
 Only in /home/zscot/docker-nett/moodle/code/local: nett_strings
 Only in /home/zscot/docker-nett/moodle/code/local: nettlanding
 Only in /home/zscot/docker-nett/moodle/code/local: postsubnav
-Only in /home/zscot/docker-nett/moodle/code/login: .index.php.swp
 Only in /home/zscot/docker-nett/moodle/code: mysql_test.sh
 Only in /home/zscot/docker-nett/moodle/code: phpinfo.php
 Only in /home/zscot/docker-nett/moodle/code/pix: ours
 Only in /home/zscot/docker-nett/moodle/code/theme: nett
 ```  
   
+This is the list of files that constitute NETT plugins (`nettnav`, `postsubnav`, `nettemail`) and assets (`pix, `About_KCEs.pdf`). From here, it is as simple as copying these over to our Moodle 4.3.2 installation. We will likely have to debug some of these files for permissions and updates to naming, but that is where we will stop for now. Next up is to update the Moodle core files that we have modified for NETT. 
+
+[NEXT PAGE: Files to update](https://github.com/Servant-Heart/docker-nett/wiki/Files-to-update)
