@@ -74,8 +74,95 @@ This command outputs two kinds of lines, those indicating differences between sh
   
 ```bash
 # outputs the files exclusive to NETT 
-diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Only in " > only_in_nett.txt
+diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Only in " > exclusive_files.txt
 
 # outputs the files Moodle core files that we have edited
 diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Files " > edited_files.txt
-```
+```  
+  
+Here the results I got from my investigation.
+
+```bash
+# exclusive_files.txt
+Only in /home/zscot/moodle4_0dev/: .eslintignore
+Only in /home/zscot/moodle4_0dev/: .eslintrc
+Only in /home/zscot/moodle4_0dev/: .gherkin-lintrc
+Only in /home/zscot/docker-nett/moodle/code: .git
+Only in /home/zscot/moodle4_0dev/: .gitattributes
+Only in /home/zscot/moodle4_0dev/: .github
+Only in /home/zscot/moodle4_0dev/: .jshintignore
+Only in /home/zscot/moodle4_0dev/: .jshintrc
+Only in /home/zscot/moodle4_0dev/: .nvmrc
+Only in /home/zscot/moodle4_0dev/: .shifter.json
+Only in /home/zscot/moodle4_0dev/: .stylelintignore
+Only in /home/zscot/moodle4_0dev/: .stylelintrc
+Only in /home/zscot/moodle4_0dev/: .travis.yml
+Only in /home/zscot/docker-nett/moodle/code: ABOUT
+Only in /home/zscot/docker-nett/moodle/code: PULL_REQUEST_TEMPLATE.md
+Only in /home/zscot/moodle4_0dev/: PULL_REQUEST_TEMPLATE.txt
+Only in /home/zscot/docker-nett/moodle/code/auth: nettemail
+Only in /home/zscot/docker-nett/moodle/code/blocks: logout_btn
+Only in /home/zscot/docker-nett/moodle/code/blocks: nettnav
+Only in /home/zscot/docker-nett/moodle/code: config.php
+Only in /home/zscot/docker-nett/moodle/code/enrol: attributes
+Only in /home/zscot/docker-nett/moodle/code/lib: MathJax
+Only in /home/zscot/docker-nett/moodle/code/lib: outputnett.php
+Only in /home/zscot/docker-nett/moodle/code/local: About_KCEs.pdf
+Only in /home/zscot/docker-nett/moodle/code/local: Top_Changes_NETT_2.2MS.pdf
+Only in /home/zscot/docker-nett/moodle/code/local: nett404error
+Only in /home/zscot/docker-nett/moodle/code/local: nett_strings
+Only in /home/zscot/docker-nett/moodle/code/local: nettlanding
+Only in /home/zscot/docker-nett/moodle/code/local: postsubnav
+Only in /home/zscot/docker-nett/moodle/code/login: .index.php.swp
+Only in /home/zscot/docker-nett/moodle/code: mysql_test.sh
+Only in /home/zscot/docker-nett/moodle/code: phpinfo.php
+Only in /home/zscot/docker-nett/moodle/code/pix: ours
+Only in /home/zscot/docker-nett/moodle/code/theme: nett
+```  
+  
+```bash
+# edited_files.txt
+Files /home/zscot/moodle4_0dev/.gitignore and /home/zscot/docker-nett/moodle/code/.gitignore differ
+Files /home/zscot/moodle4_0dev/admin/renderer.php and /home/zscot/docker-nett/moodle/code/admin/renderer.php differ
+Files /home/zscot/moodle4_0dev/course/renderer.php and /home/zscot/docker-nett/moodle/code/course/renderer.php differ
+Files /home/zscot/moodle4_0dev/filter/tex/latex.php and /home/zscot/docker-nett/moodle/code/filter/tex/latex.php differ
+Files /home/zscot/moodle4_0dev/index.php and /home/zscot/docker-nett/moodle/code/index.php differ
+Files /home/zscot/moodle4_0dev/lib/formslib.php and /home/zscot/docker-nett/moodle/code/lib/formslib.php differ
+Files /home/zscot/moodle4_0dev/lib/outputlib.php and /home/zscot/docker-nett/moodle/code/lib/outputlib.php differ
+Files /home/zscot/moodle4_0dev/lib/pear/HTML/QuickForm/Renderer/Tableless.php and /home/zscot/docker-nett/moodle/code/lib/pear/HTML/QuickForm/Renderer/Tableless.php differ
+Files /home/zscot/moodle4_0dev/lib/setup.php and /home/zscot/docker-nett/moodle/code/lib/setup.php differ
+Files /home/zscot/moodle4_0dev/login/forgot_password_form.php and /home/zscot/docker-nett/moodle/code/login/forgot_password_form.php differ
+Files /home/zscot/moodle4_0dev/login/index.php and /home/zscot/docker-nett/moodle/code/login/index.php differ
+Files /home/zscot/moodle4_0dev/login/lib.php and /home/zscot/docker-nett/moodle/code/login/lib.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/accessmanager.php and /home/zscot/docker-nett/moodle/code/mod/quiz/accessmanager.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/attempt.php and /home/zscot/docker-nett/moodle/code/mod/quiz/attempt.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/attemptlib.php and /home/zscot/docker-nett/moodle/code/mod/quiz/attemptlib.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/backup/moodle1/lib.php and /home/zscot/docker-nett/moodle/code/mod/quiz/backup/moodle1/lib.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/backup/moodle2/backup_quiz_stepslib.php and /home/zscot/docker-nett/moodle/code/mod/quiz/backup/moodle2/backup_quiz_stepslib.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/classes/external.php and /home/zscot/docker-nett/moodle/code/mod/quiz/classes/external.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/db/access.php and /home/zscot/docker-nett/moodle/code/mod/quiz/db/access.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/db/install.xml and /home/zscot/docker-nett/moodle/code/mod/quiz/db/install.xml differ
+Files /home/zscot/moodle4_0dev/mod/quiz/db/upgrade.php and /home/zscot/docker-nett/moodle/code/mod/quiz/db/upgrade.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/index.php and /home/zscot/docker-nett/moodle/code/mod/quiz/index.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/lang/en/quiz.php and /home/zscot/docker-nett/moodle/code/mod/quiz/lang/en/quiz.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/lib.php and /home/zscot/docker-nett/moodle/code/mod/quiz/lib.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/mod_form.php and /home/zscot/docker-nett/moodle/code/mod/quiz/mod_form.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/processattempt.php and /home/zscot/docker-nett/moodle/code/mod/quiz/processattempt.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/renderer.php and /home/zscot/docker-nett/moodle/code/mod/quiz/renderer.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/review.php and /home/zscot/docker-nett/moodle/code/mod/quiz/review.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/startattempt.php and /home/zscot/docker-nett/moodle/code/mod/quiz/startattempt.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/summary.php and /home/zscot/docker-nett/moodle/code/mod/quiz/summary.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/version.php and /home/zscot/docker-nett/moodle/code/mod/quiz/version.php differ
+Files /home/zscot/moodle4_0dev/mod/quiz/view.php and /home/zscot/docker-nett/moodle/code/mod/quiz/view.php differ
+Files /home/zscot/moodle4_0dev/question/behaviour/interactive/behaviour.php and /home/zscot/docker-nett/moodle/code/question/behaviour/interactive/behaviour.php differ
+Files /home/zscot/moodle4_0dev/question/engine/questionattempt.php and /home/zscot/docker-nett/moodle/code/question/engine/questionattempt.php differ
+Files /home/zscot/moodle4_0dev/question/engine/renderer.php and /home/zscot/docker-nett/moodle/code/question/engine/renderer.php differ
+Files /home/zscot/moodle4_0dev/question/type/multianswer/renderer.php and /home/zscot/docker-nett/moodle/code/question/type/multianswer/renderer.php differ
+Files /home/zscot/moodle4_0dev/theme/boost/version.php and /home/zscot/docker-nett/moodle/code/theme/boost/version.php differ
+Files /home/zscot/moodle4_0dev/user/lib.php and /home/zscot/docker-nett/moodle/code/user/lib.php differ
+```  
+  
+In the next section, we'll talk about what to do with these results.
+
+[NEXT PAGE: Which files to copy](https://github.com/Servant-Heart/docker-nett/wiki/Which-files-to-copy)
+
