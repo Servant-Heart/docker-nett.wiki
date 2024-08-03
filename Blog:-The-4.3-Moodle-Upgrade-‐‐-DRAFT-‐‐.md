@@ -73,4 +73,22 @@ Let's click on the first commit and see what the `$version` number is.
 
 ![image](https://github.com/user-attachments/assets/514f0974-84cf-4227-a3d2-0594a835786e)  
 
-What luck! The `$version` of this commit matches the one from our NETT installation. Genuinely, I was expecting it to be more difficult than that. In hindsight, it seems like the `$release` variable reveals the actual date of the commit, while the `$version` variable corresponds to the scheduled release of a version.
+What luck! The `$version` of this commit matches the one from our NETT installation. Genuinely, I was expecting it to be more difficult than that. In hindsight, it seems like the `$release` variable reveals the actual date of the commit, while the `$version` variable corresponds to the scheduled release of a version.  
+  
+We can now click the `Browse Files` button to restore the official Moodle repo to its state at the time that we forked it for earlier NETT versions. Then, we can just use the `Download ZIP` button under the `Code` button to download the repo in its 4.0dev state. 
+  
+## What did we change?
+We now have a baseline to compare NETT to! The first thing I did is just determine which files were different/new (rather than how they were different). To do this, I used the `-q` an `-r` flags with `diff`. Assume that the base Moodle 4.0dev files have been extracted and live at `~/moodle4_0dev` and the NETT code lives at `~/docker-nett/moodle/code`
+```bash
+diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/
+```  
+  
+This command outputs two kinds of lines, those indicating differences between shared files "Files ... differ" and those indicating files exclusive to either location "Only in ...". Let's use grep to simplify the output here, and write the results to files. 
+  
+```bash
+# outputs the files exclusive to NETT 
+diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Only in " > only_in_nett.txt
+
+# outputs the files Moodle core files that we have edited
+diff -qr ~/moodle4_0dev/ ~/docker-nett/moodle/code/ | grep "Files " > edited_files.txt
+```
