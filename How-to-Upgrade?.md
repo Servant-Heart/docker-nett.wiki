@@ -10,7 +10,9 @@ This is, conceptually, pretty simple actually. A strong chunk of the actual "con
 1. Download the version of Moodle we want (4.3.2).
 2. Port the _plugins_ from NETT to the new version of the code. Also copy `config.php`.
 3. Port our _custom code_ from NETT into the new version of the code.  
+4. DEBUG DEBUG DEBUG
 
-The pages that follow outline this process in detail, the way I did it.  
+The first step was easy, I downloaded 4.3.2 from Moodle's website. The following steps introduce more difficult.
+The pages that follow outline the subsequent steps that I took in detail. 
   
 [NEXT PAGE: Diffing with Moodle Base](https://github.com/Servant-Heart/docker-nett/wiki/Diffing-NETT-with-Moodle-Base)
