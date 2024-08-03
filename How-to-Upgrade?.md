@@ -1,4 +1,4 @@
-This entry is for documenting my (Zach's) experience with attempting the jump from Moodle 4.0->4.3. There are some important things to note about this entry.
+This series of entries is for documenting my (Zach's) experience with attempting the jump from Moodle 4.0->4.3. There are some important things to note about this information.
 1. This is not meant to be a canonical guide. I have simply been doing what I think is best at any given turn. However, I do believe that many of the strategies on this page may help with future updates.
 2. Our current end goal is to reach Moodle version 4.4. Since 4.0 is so far behind 4.4, we are heavily advised by Moodle to jump to a lower version first. 
 3. This entry refers to code in the `nett` repo of the `Servant Heart` organization. However, with GitHub Free, you can only create Wiki pages on public repos, which is why the entry is placed here, rather than in `nett`.  
