@@ -16,6 +16,7 @@
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/Diffing-NETT-with-Moodle-Base">Diffing NETT with Moodle Base</a></li>
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/Files-to-copy">Files to copy</a></li>
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/Files-to-update">Files to update</a></li>
+<li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/Upgrading-Moodle-through-the-GUI-(moodledata-and-database)">Upgrading Moodle through the GUI</a></li>
 </ol>
 </details>
 </ul>
