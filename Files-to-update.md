@@ -207,4 +207,4 @@ class navigation_panel_summary extends navigation_panel_base {
 ## Closing notes
 This was probably the hardest part of the upgrade so far, and the most time-consuming. It stands as testament to the usefulness of exporting these custom code edits to plugins. But, I made all the edits. At the time of writing, I haven't run the code, though! The next section is dedicated to documenting the upgrade process through the Moodle GUI.
 
-[NEXT PAGE: Updating Moodle through the GUI (moodledata and database)](https://github.com/Servant-Heart/docker-nett/wiki/Upgrading-Moodle-through-the-GUI-(moodledata-and-database))
+[NEXT PAGE: Updating Moodle through the GUI (moodledata and database)](https://github.com/Servant-Heart/docker-nett/wiki/Detour:-Small-jump-for-the-database-and-moodledata)
