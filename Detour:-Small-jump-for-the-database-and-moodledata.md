@@ -61,3 +61,5 @@ Once this is all set, we can rebuild and rerun the Docker containers. Make sure 
 It seems like I might have made a typo of some kind! Thankfully, the stack trace is verbose enough for me to track it down pretty easily. And indeed, I left a merge conflict unresolved, leading to a syntax error. With that taken care of, I can hit `Continue`, which brings me back to the Plugin Check, then scroll to the bottom of the page to start the upgrade again. This cycle would repeat until the upgrade can finish. We might see more problems with incoming upgrades, but this one proceeded without a hitch after this fix.  
   
 After hitting continue, we are brought to the login page for NETT, which works! Yay! I'm not interested in debugging this version of NETT, since we have a much bigger jump to perform. So all we'll do is reinsert the Moodle 4.3.2 code, and attempt the upgrade again. 
+  
+[NEXT PAGE: The Big Jump](https://github.com/Servant-Heart/docker-nett/wiki/The-Big-Jump-(4.0.12%E2%80%90-4.3.2))
