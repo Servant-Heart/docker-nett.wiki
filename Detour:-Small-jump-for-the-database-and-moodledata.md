@@ -62,4 +62,4 @@ It seems like I might have made a typo of some kind! Thankfully, the stack trace
   
 After hitting continue, we are brought to the login page for NETT, which works! Yay! I'm not interested in debugging this version of NETT, since we have a much bigger jump to perform. So all we'll do is reinsert the Moodle 4.3.2 code, and attempt the upgrade again. 
   
-[NEXT PAGE: The Big Jump](https://github.com/Servant-Heart/docker-nett/wiki/The-Big-Jump-(4.0.12%E2%80%90-4.3.2))
+[NEXT PAGE: The Big Jump](https://github.com/Servant-Heart/docker-nett/wiki/The-Big-Jump-(4.0.12-to-4.3.2))
