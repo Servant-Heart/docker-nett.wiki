@@ -116,3 +116,8 @@ wsl --shutdown
     ```
 
 7. With that handled, we are done. Quickly confirm that the containers are indeed running with `docker ps`, then open your favorite web browser and navigate to `localhost:8080`. With any luck, you should see the NETT landing page. 
+
+8. To stop the compose stack, run 
+   ```bash
+   docker compose down
+   ```
