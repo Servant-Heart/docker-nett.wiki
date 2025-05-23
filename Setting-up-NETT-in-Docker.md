@@ -26,51 +26,61 @@ wsl --shutdown
 2. Copy the moodle code repository to the appropriate Docker Volume. Navigate into the `docker-nett` project that you just cloned, then to `moodle`, and finally to `code`.  
 
     ```bash
-    cd docker-nett/moodle/code  
+    cd docker-nett/moodle
     ```
 
-    Now we need to copy the Moodle code to this Docker Volume. Assuming that you have the NETT ssh configuration file, we can handle this with the following command. `/var/www/html/temp` is the webroot on the development instance, currently.  
+    Now we need to copy the Moodle code to the Docker Volume. You should do this through GitHub, but you can also copy it directly from a remote NETT instance. 
 
     ```bash
-    ssh nett-dev 'cd /var/www/html/temp && sudo zip -r - ./' > code.zip
+    git clone https://github.com/Servant-Heart/nett.git
     ```
 
-    If you do not have permission to create `code.zip`, make yourself the owner of the appropriate directories with `chown`.  
-    This transfer may take a minute or two. Once it finishes, we have to unzip it, which is pretty simple:  
-    ```bash
-    unzip code.zip  
-    ```
-    Afterwards, we should remove the leftover zip file to save space. 
+    This creates a new folder, `nett`. We have to move the contents of `nett` to `code`. `mv` may not be configured to expand hidden file names, so do it explicitly. This will throw some warnings but it's fine. 
 
     ```bash
-    rm code.zip
+    mv nett/* nett/.* code
     ```
 
-    The configuration file for the Docker container must be somewhat different from the development site. We've included this file for convenience in the `moodle` directory, so now we should navigate to the parent of `.../docker-nett/moodle/code` and copy the `config.php` in there into the `code` directory.  
+    Now is also the time to switch to a branch, if needed. For example, the `2.4` branch. The `-C` flag sets the context for git.
+
     ```bash
-    cd ..  # back to docker-nett/moodle
+    git -C code checkout 2.4
+    ```
+
+    The configuration file for the Docker container must be somewhat different from the development site. We've included this file for convenience in the `moodle` directory. We should use copy here to appease the docker-nett git repo. 
+
+    ```bash
     cp config.php code
     ```
 
-3. Now, we need to copy over the `moodledata` directory to the appropriate Docker volume. Navigate to into the `docker-nett` project, then to `data`. If you're still in the `moodle` directory from the last step, all you have to do is: 
+    Afterwards, we should remove the leftover empty folder. 
 
     ```bash
-    cd data # into docker-nett/moodle/data 
-    ``` 
+    rm -rf nett
+    ```
+3. Now, we need to copy over the `moodledata` directory to the appropriate Docker volume. If you're still in the `moodle` directory from the last step, all you have to do is: 
 
-    Similarly to the last step, we need to copy the files from the development instance (at `/var/www/html/moodledata`) using a command, then unzip the compressed directory. Once again, we'll remove the used zip file and return to the parent directory.
     ```bash
-    ssh nett-dev 'cd /var/www/html/moodledata && sudo zip -r - ./' > data.zip  
-    unzip data.zip  
-    rm data.zip
-    cd .. # back to docker-nett/moodle
+    git clone https://github.com/Servant-Heart/moodledata.git
+    mv moodledata/* moodledata/.* data/
+    rm -rf moodledata
+    ```
+    
+    Optionally, to switch to the `2.4` branch:
+    ```bash
+    git -C data checkout 2.4
     ```
 
-4. The last thing we need to copy over from the development instance is the database. We can use `mysqldump` for this. We're going to put the SQL dump into the `code` repository for easy access. Once we start the containers, we'll have to restore the database. 
+4. The last thing we need to copy over from the development instance is the database. There *is* a GitHub repository holding a copy of the database, but it is probably better to copy the database from the remote instance you're trying to mirror. We can use `mysqldump` for this. We're going to put the SQL dump into the `code` repository. Once we start the containers, we'll have to restore the database from this file. Check your ssh configuration file and make sure you're copying the database from the correct place. For example, if `nett-dev` is the ssh alias, the command would look like this:
     ```bash
     ssh nett-dev 'mysqldump -u root -p moodle' > code/database.sql
     ```
-    At this point, you'll be prompted to enter a password for the development site's database. If you're a NETT employee, there's a good chance you already know this password. Otherwise, ask a senior member or Zach Scott. 
+
+    Or, if looking to mirror the NETT 2.4 database:
+    ```bash
+    ssh moodle-4.3 'mysqldump -u root -p moodle' > code/database.sql
+    ```
+    At this point, you'll be prompted to enter a password for the development site's database. If you're a NETT employee, there's a good chance you already know this password. Otherwise, ask a senior member or Zachary Scott. 
 
 5. Now, we're ready to start the containers. It shouldn't matter which repository you're in, as long as you're still in `docker-nett`. Run the following command. 
     ```bash
