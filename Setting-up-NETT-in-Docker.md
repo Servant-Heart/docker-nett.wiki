@@ -23,6 +23,12 @@ wsl --shutdown
 
     If you are receiving authentication errors (403), you may need to create a fine-grained personal access token for this organization. It is currently configured to allow members to create these PATs without approval. If necessary, go to your setting, scroll to the bottom, and click "Developers". Then create a fine-grained personal access token, and **ensure that you change the _Resource Owner_ to the Servant-Heart organization.** Give this token the required permissions (more info available on GitHub docs) and enter it into the Git CLI if/when it asks for password. 
 
+    Note that the branch of `docker-nett` that you are on matters! The current NETT 2.3 uses an older version of PHP than 2.4. Make sure that you checkout the correct docker-nett branch. For example, NETT 2.4 (using Moodle 4.3) requires:
+
+    ```bash
+    git -C docker-nett checkout moodle-4.3
+    ```
+
 2. Copy the moodle code repository to the appropriate Docker Volume. Navigate into the `docker-nett` project that you just cloned, then to `moodle`, and finally to `code`.  
 
     ```bash
@@ -104,7 +110,7 @@ wsl --shutdown
     rm database.sql
     ```
 
-    Note that these passwords are not secure and not reflective of what is actually used on our production and development instances. They only exist on your local version of the site. Also note that this operation is only possible due to the existence of an automagically created Docker virtual network between the container for NETT (called nett) and the container for the database (nett_db). You can exit this shell and return to your normal command line just by entering the command:
+    Note that these passwords are not secure and not reflective of what is actually used on our production and development instances. They only exist on your local version of the site. Also note that this operation is only possible due to the existence of an automagically created Docker virtual network between the container for NETT (called nett) and the container for the database (nett_db). You can exit this shell and return to your normal command line just by using `CTRL+D` or by entering the command:
     ```bash
     exit
     ```
