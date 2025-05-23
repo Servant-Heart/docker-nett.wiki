@@ -93,7 +93,13 @@ wsl --shutdown
     docker compose up -d
     ```
 
-    If this is you're first time setting this, it will probably take a minute to build the containers. Then, it will start the containers. You can check to see if they're running with `docker ps`. Note the `-d` flag in the initial command. This runs the containers in detached mode, so that you can still access your command line.  
+    If this is your first time using this, it will probably take a minute to build the containers. Then, it will start the containers. You can check to see if they're running with `docker ps`. Note the `-d` flag in the initial command. This runs the containers in detached mode, so that you can still access your command line.  
+
+    If this *isn't* your first time doing this, you may get a notification about conflicts in names of containers. This happens if you have to switch between branches of `docker-nett`. If you need to rebuild the containers, you may want to start with 
+
+    ```bash
+    docker system prune
+    ```
 
 6. Now that the containers are running, we need to restore the NETT database. In order to do this, we need to spawn a shell inside the `nett` container. Here's how we do that: 
     ```bash
