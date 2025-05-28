@@ -26,7 +26,7 @@ wsl --shutdown
     Note that the branch of `docker-nett` that you are on matters! The current NETT 2.3 uses an older version of PHP than 2.4. Make sure that you checkout the correct docker-nett branch. For example, NETT 2.4 (using Moodle 4.3) requires:
 
     ```bash
-    git -C docker-nett checkout moodle-4.3
+    git -C docker-nett checkout moodle-4.3-upgrade
     ```
 
 2. Copy the moodle code repository to the appropriate Docker Volume. Navigate into the `docker-nett` project that you just cloned, then to `moodle`, and finally to `code`.  
