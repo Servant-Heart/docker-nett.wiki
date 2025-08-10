@@ -10,7 +10,8 @@ Welcome to the docker-nett wiki!
 <details>
 <summary>NETT Info</summary>
 <ul>
-<details>
+<li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/How-We-Send-Confirmation-Emails">How We Send Confirmation Emails</a></li>
+<li> <details>
 <summary>Blog: The Moodle 4.3 Upgrade</summary>
 <ol>
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/How-to-Upgrade%3F">How to Upgrade?</a></li>
@@ -20,6 +21,6 @@ Welcome to the docker-nett wiki!
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/Detour:-Small-jump-for-the-database-and-moodledata">Detour: Small jump for database and moodledata</a></li>
 <li> <a href="https://github.com/Servant-Heart/docker-nett/wiki/The-Big-Jump-(4.0.12-to-4.3.2)">The Big Jump (4.0.12->4.3.2)</a></li>
 </ol>
-</details>
+</details> </li>
 </ul>
 </details>
