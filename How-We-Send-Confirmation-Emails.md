@@ -46,7 +46,7 @@ This method is recommended by AWS for sending emails from services hosted on EC2
             ],
             "Resource": [
                 "arn:aws:ses:*:<NETT-AWS-ACCOUNT-ID>:identity/*",
-                "arn:aws:ses:*:NETT-AWS-ACCOUNT-ID:configuration-set/*"
+                "arn:aws:ses:*:<NETT-AWS-ACCOUNT-ID>:configuration-set/*"
             ]
         }
     ]
