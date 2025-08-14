@@ -59,7 +59,7 @@ Previously, we accessed our credentials by hard-coding them into `nettSendEmail.
 
 With this package installed, I rewrote `nettSendEmail.php` to use the SES client rather than the PHPMailer one. This change happened in the following commit (though more work could follow to clean it up) https://github.com/Servant-Heart/nett/commit/541bf19b10bb2f4521ca5c5a7378fa7ea17bc335. Notice how the SesClient object never asks for credentials -- the SDK already knows where to find them. 
 
-## Prevent Our Emails from Being Marked as Spam
+## Preventing Our Emails from Being Marked as Spam
 
 Starting in 2024, Google began requiring DMARC (Domain-based Message Authentication, Reporting, and Conformance) compliance to prevent. This was causing our registration emails to be sent to spam on Gmail accounts. This is because the domain that delivered our mail and the sending address did not match. Our mail was delivered via amazonses.com with nett.moodle@gmail.com as the sender. Because these domains did not match, we failed to be DMARC compliant. 
   
