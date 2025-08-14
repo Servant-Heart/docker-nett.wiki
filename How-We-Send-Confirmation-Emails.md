@@ -59,6 +59,14 @@ Previously, we accessed our credentials by hard-coding them into `nettSendEmail.
 
 With this package installed, I rewrote `nettSendEmail.php` to use the SES client rather than the PHPMailer one. This change happened in the following commit (though more work could follow to clean it up) https://github.com/Servant-Heart/nett/commit/541bf19b10bb2f4521ca5c5a7378fa7ea17bc335. Notice how the SesClient object never asks for credentials -- the SDK already knows where to find them. 
 
+## Prevent Our Emails from Being Marked as Spam
+
+Starting in 2024, Google began requiring DMARC (Domain-based Message Authentication, Reporting, and Conformance) compliance to prevent. This was causing our registration emails to be sent to spam on Gmail accounts. This is because the domain that delivered our mail and the sending address did not match. Our mail was delivered via amazonses.com with nett.moodle@gmail.com as the sender. Because these domains did not match, we failed to be DMARC compliant. 
+  
+In order to be DMARC compliant, we had to set up SES such that our mail was delivered via *our* domain (nettsl.org) and an email address within that domain. In order to do that, we needed to set up a custom MAIL FROM domain. [This article from AWS](https://docs.aws.amazon.com/ses/latest/dg/mail-from.html) details this process. Since Route 53 handles our DNS resolution (even though GoDaddy owns the domain), setting up the necessary records (MX, DKIM, and SPF) is fairly straightforward. Once this is done, we can send emails from **any** address in the domain. We just had to simply change the `$sender` variable in `nettSendEmail.php` to something like `register@nettsl.org`. Now, our mail is delivered via nettsl.org, and the sender is within nettsl.org. Combined with our SPF and DKIM records, this makes us DMARC compliant.
+  
+Note that register@nettsl.org does not have an email inbox, so it cannot receive emails. Instead, we have changed the REPLY TO field of the registration email to our Gmail, nett.moodle@gmail.com. This means that if anyone replies to a registration email, that reply is sent to our gmail. 
+
 ## Summary
 So here's a more detailed rundown of how we send an email:
 1. NETT receives an account registration from a user,
@@ -73,7 +81,7 @@ Note that this does have some caveats:
 - This adds two dependencies in Composer and the AWS SDK for PHP. 
 - Only time will tell if this method is effective at stopping email spammers. 
 
-Resources: 
+## Resources: 
 - [Sending email through Amazon SES using an AWS SDK](https://docs.aws.amazon.com/ses/latest/dg/send-an-email-using-sdk-programmatically.html#send-an-email-using-sdk-programmatically-examples). Provides a code example for sending emails. States that you need to "create a shared credentials file" -- not necessary. 
 - [Installing the AWS SDK for PHP Version 3](https://docs.aws.amazon.com/sdk-for-php/v3/developer-guide/getting-started_installation.html). Note that Version 3 refers to the SDK, not to PHP. Many Composer tutorials will include details about how to use Composer to set up a project, but this accurately reflect the necessary steps for a project that already exists. **Note that composer will be resistant to being used in a write-only repository, like that which NETT code is stored on a webserver (`/var/www/html`)**. Just use sudo and go past the warnings. 
 - [Email format in Amazon SES](https://docs.aws.amazon.com/ses/latest/dg/send-email-concepts-email-format.html).
